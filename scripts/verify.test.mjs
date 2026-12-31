@@ -101,3 +101,31 @@ test("ローカル参照を公開ディレクトリ内で解決する", t => {
   write("docs/styles/site.css", "p { background: url(../../docs/images/import.svg) }");
   assert.notEqual(verify(), 0);
 });
+
+test("ディレクトリへのリンクには index.html を要求し、URL の区切りを保つ", t => {
+  const { write, verify } = site(t);
+  const html = "docs/capture.html";
+  write(html, '<a href="./">配布ページ</a>');
+  assert.equal(verify(), 0);
+  for (const ref of ["images/", "images/import.svg/", "..%2Fdocs%2Fimages%2Fimport.svg"]) {
+    write(html, `<a href="${ref}">`);
+    assert.notEqual(verify(), 0, ref);
+  }
+});
+
+test("新しく読み込むスタイルシートからの相対参照を検査する", t => {
+  const { write, verify } = site(t);
+  write("docs/capture.html", '<link rel="stylesheet" href="styles/extra.css">');
+  write("docs/styles/extra.css", "p { background: url(../images/extra.svg) }");
+  assert.notEqual(verify(), 0);
+  write("docs/images/extra.svg", "<svg/>");
+  assert.equal(verify(), 0);
+});
+
+test("ホストを指定したリンクでも配布サイト内の欠落だけを検出する", t => {
+  const { write, verify } = site(t);
+  write("docs/index.html", '<a href="https://usaturn.github.io/other/">別のサイト</a>');
+  assert.equal(verify(), 0);
+  write("docs/index.html", '<a href="https://usaturn.github.io/vpm/missing.html">配布資料</a>');
+  assert.notEqual(verify(), 0);
+});

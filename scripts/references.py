@@ -5,7 +5,6 @@
 """HTML と CSS の直接参照を、文字参照やエスケープを解釈して取り出す。"""
 
 import json
-import sys
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
@@ -30,7 +29,7 @@ def css_urls(tokens: Iterable[Any]) -> Iterator[str]:
 
 
 def references(file: Path) -> Iterator[str]:
-    if file.suffix == ".css":
+    if file.suffix.lower() == ".css":
         css = file.read_text(encoding="utf-8")
         yield from css_urls(tinycss2.parse_component_value_list(css))
     else:
@@ -41,6 +40,18 @@ def references(file: Path) -> Iterator[str]:
                         yield element.attrib[name]
 
 
+def site_references(root: Path) -> dict[str, list[str]]:
+    files = [root / "index.html", root / "capture.html"]
+    files.extend(sorted(root.rglob("*.css", case_sensitive=False)))
+    result = {}
+    for file in files:
+        if file.suffix.lower() == ".css" and file.is_dir():
+            continue
+        if not file.resolve().is_relative_to(root):
+            raise ValueError(file)
+        result[file.relative_to(root).as_posix()] = list(references(file))
+    return result
+
+
 if __name__ == "__main__":
-    files = {name: list(references(Path("docs") / name)) for name in sys.argv[1:]}
-    print(json.dumps(files))
+    print(json.dumps(site_references(Path("docs").resolve())))

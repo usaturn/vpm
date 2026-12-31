@@ -2,33 +2,43 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, realpathSync, statSync } from "node:fs";
-import { basename, resolve, sep } from "node:path";
+import { basename, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const read = file => readFileSync(file, "utf8");
 const releases = "https://github.com/usaturn/usaturn-avatar-tools/releases/download";
 
-function checkReferences() {
-  const files = ["index.html", "capture.html", "styles/base.css", "styles/site.css", "styles/capture.css"];
-  const script = fileURLToPath(new URL("./references.py", import.meta.url));
-  const output = execFileSync("uv", ["run", "--script", script, ...files], { encoding: "utf8" });
+// Pages は docs の中身を /vpm/ で公開する。手元の親ディレクトリを基準にしない。
+const site = new URL("https://usaturn.github.io/vpm/");
+const root = realpathSync("docs");
 
-  // Pages は docs の中身を /vpm/ で公開する。手元の親ディレクトリを基準にしない。
-  const site = new URL("https://usaturn.github.io/vpm/");
-  const root = realpathSync("docs");
+function checkReference(ref, base) {
+  const url = new URL(ref, base);
+  assert.notEqual(url.protocol, "file:", ref);
+  if (url.origin !== site.origin) return;
+  if (url.pathname === site.pathname.slice(0, -1)) url.pathname = site.pathname;
+  if (!url.pathname.startsWith(site.pathname)) {
+    // 別サイトの URL は許すが、相対参照で公開範囲の外に出るのは誤り。
+    assert.match(ref.trim(), /^(?:https:)?\/\//i, ref);
+    return;
+  }
+
+  // デコードでファイル名の一部がパスの区切りになるのを防ぐ。
+  assert.doesNotMatch(url.pathname, /%2f|%5c/i, ref);
+  const path = decodeURIComponent(url.pathname.slice(site.pathname.length));
+  const local = join(root, path);
+  const directory = url.pathname.endsWith("/") || statSync(local).isDirectory();
+  const target = realpathSync(directory ? join(local, "index.html") : local);
+  assert(target.startsWith(root + sep) && statSync(target).isFile(), ref);
+}
+
+function checkReferences() {
+  const script = fileURLToPath(new URL("./references.py", import.meta.url));
+  const output = execFileSync("uv", ["run", "--script", script], { encoding: "utf8" });
+
   for (const [file, refs] of Object.entries(JSON.parse(output))) {
-    const base = new URL(file, site);
-    for (const ref of refs) {
-      const url = new URL(ref, base);
-      assert.notEqual(url.protocol, "file:", ref);
-      if (url.origin !== site.origin) continue;
-      assert(url.pathname.startsWith(site.pathname), ref);
-      const path = decodeURIComponent(url.pathname.slice(site.pathname.length));
-      const local = resolve(root, path);
-      assert(local.startsWith(root + sep), ref);
-      const target = realpathSync(local);
-      assert(target.startsWith(root + sep) && statSync(target).isFile(), ref);
-    }
+    const base = new URL(file.split("/").map(encodeURIComponent).join("/"), site);
+    for (const ref of refs) checkReference(ref, base);
   }
 }
 
