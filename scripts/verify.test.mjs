@@ -90,6 +90,23 @@ test("HTML と CSS の構文に従って参照先を取り出す", t => {
   assert.equal(verify(), 0);
 });
 
+test("HTML は最初の base、外部 CSS は CSS 自身を基準に解決する", t => {
+  const { write, verify } = site(t);
+  write("docs/capture.html", `
+    <template><base href="./"></template>
+    <base href="images/"><base href="./">
+    <link rel="stylesheet" href="/vpm/styles/extra.css">
+    <img src="cover.svg">
+  `);
+  write("docs/images/index.html", "<title>Images</title>");
+  write("docs/cover.svg", "<svg/>");
+  write("docs/styles/extra.css", "p { background: url(paper.svg) }");
+  write("docs/styles/paper.svg", "<svg/>");
+  assert.notEqual(verify(), 0);
+  write("docs/images/cover.svg", "<svg/>");
+  assert.equal(verify(), 0);
+});
+
 test("ローカル参照を公開ディレクトリ内で解決する", t => {
   const { write, verify } = site(t);
   write("docs/index.html", '<a href="mailto:a@example.org">連絡先</a>');

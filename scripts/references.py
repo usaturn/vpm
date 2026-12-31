@@ -2,7 +2,7 @@
 # requires-python = ">=3.14"
 # dependencies = ["tinycss2==1.5.1", "tinyhtml5==2.1.0"]
 # ///
-"""HTML と CSS の直接参照を、文字参照やエスケープを解釈して取り出す。"""
+"""公開ファイルを列挙し、HTML と CSS の直接参照をファイル別に取り出す。"""
 
 import json
 from collections.abc import Iterable, Iterator
@@ -11,6 +11,8 @@ from typing import Any
 
 import tinycss2
 import tinyhtml5
+
+HTML = "{http://www.w3.org/1999/xhtml}"
 
 
 def css_urls(tokens: Iterable[Any]) -> Iterator[str]:
@@ -28,29 +30,52 @@ def css_urls(tokens: Iterable[Any]) -> Iterator[str]:
             yield from css_urls(token.content)
 
 
-def references(file: Path) -> Iterator[str]:
-    if file.suffix.lower() == ".css":
-        css = file.read_text(encoding="utf-8")
-        yield from css_urls(tinycss2.parse_component_value_list(css))
-    else:
-        with file.open(encoding="utf-8") as stream:
-            for element in tinyhtml5.parse(stream).iter():
-                for name in ("src", "href"):
-                    if name in element.attrib:
-                        yield element.attrib[name]
-
-
-def site_references(root: Path) -> dict[str, list[str]]:
-    files = [root / "index.html", root / "capture.html"]
-    files.extend(sorted(root.rglob("*.css", case_sensitive=False)))
-    result = {}
-    for file in files:
-        if file.suffix.lower() == ".css" and file.is_dir():
+def public_files(directory: Path) -> Iterator[Path]:
+    for path in sorted(directory.iterdir()):
+        if path.is_symlink():
             continue
-        if not file.resolve().is_relative_to(root):
-            raise ValueError(file)
-        result[file.relative_to(root).as_posix()] = list(references(file))
-    return result
+        if path.is_dir():
+            yield from public_files(path)
+        elif path.is_file():
+            yield path
+
+
+def html_references(file: Path) -> dict[str, str | list[str] | None]:
+    with file.open(encoding="utf-8") as stream:
+        document = tinyhtml5.parse(stream)
+    # template 内の base は文書の基準を変更しない。
+    inert = {
+        element
+        for template in document.iter(HTML + "template")
+        for element in template.iter(HTML + "base")
+    }
+    base = None
+    refs = []
+    for element in document.iter():
+        if element.tag == HTML + "base":
+            # 最初の href が文書の基準を決める。base 自体は取得しない。
+            if base is None and element not in inert:
+                base = element.get("href")
+            continue
+        for name in ("src", "href"):
+            if name in element.attrib:
+                refs.append(element.attrib[name])
+    return {"base": base, "refs": refs}
+
+
+def site_references(root: Path) -> dict[str, object]:
+    files = [path.relative_to(root).as_posix() for path in public_files(root)]
+    sources: dict[str, object] = {}
+    for page in ("index.html", "capture.html"):
+        if page not in files:
+            raise FileNotFoundError(root / page)
+        sources[page] = html_references(root / page)
+    for path in files:
+        if path.lower().endswith(".css"):
+            css = (root / path).read_text(encoding="utf-8")
+            tokens = tinycss2.parse_component_value_list(css)
+            sources[path] = {"refs": list(css_urls(tokens))}
+    return {"files": files, "sources": sources}
 
 
 if __name__ == "__main__":
