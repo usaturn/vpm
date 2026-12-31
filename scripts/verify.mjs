@@ -26,8 +26,9 @@ function publicPaths(files) {
 }
 
 function inSite(pathname) {
-  // 別サイトのパスには、配布ファイル名の制約を適用しない。
-  const root = pathname.split(/\/|%2f|%5c/i, 2)[1];
+  // サイト名は最初の空でない区間。ファイルの照合では元の区切りを残す。
+  const root = pathname.split(/\/|%2f|%5c/i).find(Boolean);
+  if (!root) return false;
   try {
     return `/${decodeURIComponent(root)}/` === site.pathname;
   } catch {

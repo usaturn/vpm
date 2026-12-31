@@ -146,6 +146,8 @@ test("ホストを指定したリンクでも配布サイト内の欠落だけ�
   const { write, verify } = site(t);
   write("docs/index.html", '<a href="https://usaturn.github.io/other/a%2Fb">別のサイト</a>');
   assert.equal(verify(), 0);
-  write("docs/index.html", '<a href="https://usaturn.github.io/vpm/missing.html">配布資料</a>');
-  assert.notEqual(verify(), 0);
+  for (const path of ["/vpm/missing.html", "//vpm/missing.html", "/%2Fvpm/missing.html"]) {
+    write("docs/index.html", `<a href="https://usaturn.github.io${path}">配布資料</a>`);
+    assert.notEqual(verify(), 0, path);
+  }
 });
