@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" fill="none" stroke="#24223d" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4">
+  <title>マテリアルを複製し、Resonite 用の発色に調整する</title>
+  <rect width="320" height="188" fill="#ffeab8" stroke="none"/>
+  <defs>
+    <radialGradient id="a" cx=".3" cy=".28" r=".72"><stop stop-color="#fffcf7"/><stop offset="1" stop-color="#aea0ae"/></radialGradient>
+    <radialGradient id="b" cx=".32" cy=".28" r=".72"><stop stop-color="#fffacf"/><stop offset=".52" stop-color="#ffcf57"/><stop offset=".81" stop-color="#fa893a"/><stop offset="1" stop-color="#ffe798"/></radialGradient>
+  </defs>
+  <g fill="#efcf8f" stroke="none"><ellipse cx="84" cy="141" rx="49" ry="8"/><ellipse cx="236" cy="141" rx="49" ry="8"/></g>
+  <circle cx="84" cy="91" r="46" fill="url(#a)"/>
+  <circle cx="236" cy="91" r="46" fill="url(#b)"/>
+  <path d="M58 76q5-9 17-13m135 13q6-10 17-13" stroke="white" stroke-width="9"/>
+  <path d="M145 91h31m-12-12 12 12-12 12" stroke-width="5"/>
+  <path d="m269 29 7 17 17 7-17 7-7 17-7-17-17-7 17-7zM211 99l4 9 9 4-9 4-4 10-4-10-10-4 10-4z" fill="#fff" stroke-width="2.6"/>
+  <path d="M194 30v13m-6.5-6.5h13"/>
+</svg>

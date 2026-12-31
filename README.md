@@ -1,7 +1,39 @@
-# vpm
+# Usaturn VPM
 
-種類: `generic`
+[Usaturn Avatar Tools](https://github.com/usaturn/usaturn-avatar-tools) の配布ページと VPM リポジトリです。配布ページは `https://usaturn.github.io/vpm/`、VCC と ALCOM に登録する URL は次のとおりです。
 
-開発は [usaturn/agent-workspace](https://github.com/usaturn/agent-workspace) の登録プロジェクトとして行います。
+```text
+https://usaturn.github.io/vpm/index.json
+```
 
-検証入口: `./scripts/verify.sh`
+初回の正式リリースまでは [一覧](docs/index.json) が空です。Usaturn Avatar Tools のバージョンが一覧に載ると、ページに VCC の登録ボタンとコピー用 URL が表示されます。
+
+## ローカルで確認する
+
+Node.js と Git のある環境で、リポジトリのルートから `./scripts/verify.sh` を実行します。コミットの空白、JavaScript の構文、一覧内のパッケージ情報、HTML と CSS が参照するファイルを確認します。
+
+```sh
+uv run --no-project --python 3.14 python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+ブラウザーで [配布ページ](http://127.0.0.1:8000/) と [説明図付きの撮影手順](http://127.0.0.1:8000/capture.html) を確認します。撮影手順は A4 縦で印刷できます。登録ボタンは表示中のサイトと同じ場所の一覧を開くので、実際の登録には公開ページを使ってください。
+
+## 一覧を更新する
+
+1. [ツール側の配布手順](https://github.com/usaturn/usaturn-avatar-tools/blob/main/docs/vpm.md) に従い、このリポジトリの最新の `main` にある `docs/index.json` を入力にして配布 ZIP と次の一覧を作ります。初回も同じ手順です。
+2. [撮影手順](docs/capture.html) に沿って Windows 版 Unity と Resonite で動作を確認します。GitHub Releases で ZIP を公開し、一覧の URL から同じファイル名でダウンロードします。
+3. **一覧を差し替える前に**、このリポジトリのルートで次を実行します。公開済みの各バージョンがそのまま残り、追加が 1 件で、ファイル名と SHA-256 が一致することを確認します。下のパスは実際の保存場所に置き換えてください。
+
+   ```sh
+   node scripts/verify.mjs /path/to/dist/index.json /path/to/downloads/com.usaturn.avatar-tools-1.6.0.zip
+   ```
+
+4. 確認した一覧を `docs/index.json` に反映し、PR を作成します。ZIP は Releases で管理します。並行して一覧が更新された場合は、最新の一覧に今回のバージョンだけを追加して再確認してください。
+
+## 初回の公開設定
+
+管理者が [GitHub Pages の公開元](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) に **Deploy from a branch**、`main`、`/docs` を指定します。リポジトリ作成時には Actions を無効にしています。公開時は Pages のデプロイ結果を確認してください。配布 URL から取得した JSON が最新の一覧と一致すること、VCC と ALCOM から登録・導入できることを確認します。
+
+## ライセンス
+
+サイトのコードは [MIT](LICENSE) です。フォントは [Outfit](docs/fonts/outfit-license.txt) と [Noto Sans JP](docs/fonts/noto-license.txt) を SIL Open Font License 1.1 に従って同梱しています。

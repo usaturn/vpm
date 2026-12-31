@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usaturn Avatar Tools | Usaturn VPM</title>
+  <meta name="description" content="UnityPackage の一括インポート、衣装の体型比較、Resonite 向けの発色と長い袖の調整をまとめた Unity 2022.3 用のツール集。VCC・ALCOM からの導入方法をご案内します。">
+  <meta name="theme-color" content="#16162d">
+  <meta property="og:title" content="Usaturn Avatar Tools">
+  <meta property="og:description" content="Unity でのアバター制作を手助けする 4 つのエディター拡張">
+  <meta property="og:image" content="https://usaturn.github.io/vpm/images/avatar.webp">
+  <link rel="icon" href="images/orbit.svg">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <script defer src="listing.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/orbit.svg" width="40" height="40" alt=""><span>Usaturn <b>VPM</b></span></a>
+      <nav aria-label="メイン">
+        <a href="#features">機能紹介</a>
+        <a href="#install">導入方法</a>
+        <a href="#faq">よくある質問</a>
+        <a class="github" href="https://github.com/usaturn/usaturn-avatar-tools">
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" width="20" height="20">
+            <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.05 1.23.82 1.23.82.72 1.23 1.87.88 2.33.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 3.83c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.65 3.94.29.25.55.74.55 1.49v2.21c0 .22.14.47.55.39A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="lead">
+          <p class="eyebrow">UNITY EDITOR EXTENSIONS</p>
+          <h1>Usaturn<br>Avatar Tools<span>.</span></h1>
+          <p class="summary">素材の取り込みから、衣装の体型比較、<br>Resonite 向けの発色と袖の調整まで。<br>アバター制作を手助けする 4 つのツール。</p>
+          <div class="actions">
+            <a class="button" href="#install">導入方法を見る <span aria-hidden="true">↓</span></a>
+            <a class="more" href="#features">機能を詳しく見る <span aria-hidden="true">↘</span></a>
+          </div>
+          <p class="meta">Unity 2022.3 <span>/</span> MIT License <span>/</span> <strong id="status">配布準備中</strong></p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="planet"></div>
+          <svg viewBox="0 0 600 600" fill="none">
+            <ellipse cx="311" cy="338" rx="370" ry="132" transform="rotate(-33 311 338)" stroke="#ffe7d5" stroke-width="1.4"/>
+            <circle cx="311" cy="338" r="255" stroke="#fff9" stroke-dasharray="2 9"/>
+            <path d="M0-21 Q2-2 17 0 Q2 2 0 21 Q-2 2-17 0 Q-2-2 0-21Z" fill="#75e1cf" transform="translate(100 130)"/>
+            <path d="M580 326v28m-14-14h28M90 69v16m-8-8h16M37 172v9m-4-5h9" stroke="#fff7e7" stroke-width="3"/>
+            <circle cx="80" cy="282" r="6" fill="#fff7e7"/>
+          </svg>
+          <img src="images/avatar.webp" width="1254" height="1254" fetchpriority="high" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features">
+      <p class="eyebrow">FEATURES</p>
+      <div class="heading">
+        <h2>できること</h2>
+        <a href="https://github.com/usaturn/usaturn-avatar-tools/tree/main/Packages/com.usaturn.avatar-tools#readme">使い方を読む ↗</a>
+      </div>
+      <div class="cards">
+        <article>
+          <img src="images/import.svg" width="320" height="188" alt="複数のパッケージを一度に取り込む説明図">
+          <small>01 <span>Unity</span></small>
+          <h3>一括インポート</h3>
+          <p>複数の .unitypackage をドロップ。順番を確認してまとめて取り込み、結果を一覧で確認できます。</p>
+        </article>
+        <article>
+          <img src="images/fit.svg" width="320" height="188" alt="体型が違う 2 体を並べた説明図">
+          <small>02 <span>Unity</span></small>
+          <h3>体型の相性チェック</h3>
+          <p>「もちふぃった～」で衣装を変換する前に、変換元と変換先の体型差を比較できます。</p>
+        </article>
+        <article>
+          <img src="images/color.svg" width="320" height="188" alt="マテリアルの発色が変わる様子を示す説明図">
+          <small>03 <span>Resonite</span></small>
+          <h3>発色の自動設定</h3>
+          <p>髪や装飾の lilToon マテリアルを検出。ビルド時に複製を調整し、元の素材を保ちます。</p>
+        </article>
+        <article>
+          <img src="images/sleeve.svg" width="320" height="188" alt="水平に伸ばした腕から袖が垂れる説明図">
+          <small>04 <span>Resonite · Windows</span></small>
+          <h3>長い袖の重力補正</h3>
+          <p>条件に合う袖のボーンに下向きの重力を設定し、腕を上げたときに長い袖が垂れるようにします。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap section split">
+        <div>
+          <p class="eyebrow">INSTALL</p>
+          <h2>導入方法</h2>
+          <p>Unity を閉じ、プロジェクトのバックアップを取ってから進めてください。</p>
+          <a href="https://github.com/usaturn/usaturn-avatar-tools/blob/main/docs/vpm.md">旧版からの移行手順 ↗</a>
+        </div>
+        <div>
+          <p id="availability" role="status">正式版の配布を準備しています。公開後はこのページからリポジトリを追加できます。</p>
+          <div id="repository" hidden>
+            <a class="button" id="add">VCC に追加 <span aria-hidden="true">↗</span></a>
+            <label for="url">リポジトリ URL</label>
+            <div class="clipboard">
+              <input id="url" type="text" readonly>
+              <button type="button" id="copy">コピー</button>
+            </div>
+            <p role="status" id="feedback"></p>
+          </div>
+          <details open>
+            <summary>VRChat Creator Companion（VCC）</summary>
+            <ol>
+              <li>「VCC に追加」を押します。手動の場合は Settings → Packages → Add Repository に URL を貼り付け、Add を押します。</li>
+              <li>Usaturn VPM の内容を確認し、I Understand, Add Repository を押します。</li>
+              <li>対象プロジェクトの Manage Project で Usaturn Avatar Tools を追加します。</li>
+            </ol>
+          </details>
+          <details>
+            <summary>ALCOM</summary>
+            <ol>
+              <li>「パッケージ管理」から「VPM リポジトリを追加」を開き、リポジトリ URL を貼り付けます。</li>
+              <li>内容を確認してリポジトリを追加します。対象プロジェクトの管理画面で Usaturn Avatar Tools を選び、変更を適用します。</li>
+            </ol>
+          </details>
+          <p class="hint">導入後は Unity の Tools → usaturn を開いてください。Resonite 向けの機能には追加の準備が必要です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="faq">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>よくある質問</h2>
+        <a href="https://github.com/usaturn/usaturn-avatar-tools/issues">不具合を報告する ↗</a>
+      </div>
+      <div>
+        <details>
+          <summary>Resonite を使わなくても導入できますか？</summary>
+          <p>はい。一括インポートと体型の比較は単独で使えます。体型の比較結果は衣装の変換しやすさの目安です。衣装の変換は別途行ってください。</p>
+        </details>
+        <details>
+          <summary>発色を調整するには何が必要ですか？</summary>
+          <p>lilToon、Modular Avatar、Resonite support、NDMF 1.15.1 以上の 1.x を導入します。Tools → Resonite → 発色の自動設定で対象を登録し、Resonite 向けにビルドしてください。</p>
+        </details>
+        <details>
+          <summary>袖の補正をオフにできますか？</summary>
+          <p>はい。初期状態はオンです。ビルド前に Tools → Resonite → 長い袖に重力を適用のチェックを外します。配布版では Windows 上で同梱の .NET ツールが起動し、ビルド後の .resonitepackage を更新します。Resonite support とローカルの Resonite、対応する .NET ランタイムが必要です。</p>
+        </details>
+        <details>
+          <summary>GitHub のソースからも試せますか？</summary>
+          <p><a href="https://github.com/usaturn/usaturn-avatar-tools#readme">README の手順</a>で導入できます。袖の補正ツールは配布時にビルドするため、ソースからの導入では袖の補正は無効です。旧 usaturn-EditorTools との併用は GUID が競合するため避けてください。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/orbit.svg" width="34" height="34" alt=""><span>Usaturn <b>VPM</b></span></a>
+      <a href="capture.html">説明図と撮影手順</a>
+      <a href="https://github.com/usaturn/usaturn-avatar-tools/releases">リリース履歴 ↗</a>
+      <a href="https://github.com/usaturn/usaturn-avatar-tools/blob/main/LICENSE">MIT License ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

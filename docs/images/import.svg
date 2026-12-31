@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" fill="none" stroke="#24223d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <title>複数のパッケージを 1 つのプロジェクトに取り込む</title>
+  <rect width="320" height="188" fill="#ffddd2" stroke="none"/>
+  <ellipse cx="169" cy="153" rx="83" ry="9" fill="#f6beaf" stroke="none"/>
+  <path fill="#ff7558" d="M88 85h145l14 62H73z"/>
+  <g id="box" fill="#fff8ed" transform="translate(80 61) rotate(-18)">
+    <path d="m-26-14 26-14 26 14v30L0 30l-26-14z"/>
+    <path d="M0 0v30l26-14v-30Z" fill="#ff9377"/>
+    <path d="m-26-14 26 14 26-14M-12-21l25 14v10"/>
+  </g>
+  <use href="#box" transform="translate(320 0) scale(-1 1)"/>
+  <path d="M160 41v49m-17-17 17 17 17-17" stroke="#24223d" stroke-width="6"/>
+  <path d="M98 99h40l12 16h20l12-16h54l11 8v41H73v-41l11-8z" fill="#ff7656"/>
+  <path d="M73 107h60l12 16h30l12-16h60M90 129h23" stroke-width="3"/>
+  <path d="m38 85 5 11 11 5-11 4-5 11-4-11-11-4 11-5zM268 72v16m-8-8h16" fill="white" stroke-width="2.4"/>
+  <path d="M218 120v14m-7-7h14" stroke="white"/>
+</svg>
