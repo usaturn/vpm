@@ -1,0 +1,72 @@
+body { font-size: 15px; }
+nav, main { width: min(940px, 94%); margin: auto; }
+nav, header, footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: .94em;
+  font-weight: 600;
+  padding: 1.3em 0;
+}
+section {
+  padding: 0 5% 1em;
+  margin-bottom: 2em;
+  background: white;
+  border-radius: 20px;
+}
+header {
+  letter-spacing: .12em;
+  border-bottom: 3px solid var(--ink);
+}
+h1, .title { font-size: 2em; margin: .65em 0 .3em; }
+.intro { color: var(--sub); }
+aside {
+  margin: 1.2em 0 .4em;
+  background: #eeedf9;
+  border-radius: 12px;
+  padding: 1.15em 1.6em;
+}
+h3 { font-size: 1.15em; margin-bottom: .36em; }
+ol, ul { padding-inline-start: 1.35em; margin: 0; }
+li { padding-left: .2em; }
+li + li { margin-top: .3em; }
+li::marker { font-weight: 700; color: var(--rust); }
+article {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 4%;
+  padding: 1.6em 0;
+}
+article + article { border-top: 1px solid var(--line); }
+figure img { width: 100%; border-radius: 12px; }
+figcaption { margin-top: .5em; font-size: .97em; font-weight: 650; }
+.menu { margin: .4em 0 .7em; color: var(--rust); font-weight: 650; }
+code {
+  display: inline-block;
+  padding: .15em .65em;
+  margin-top: .8em;
+  background: #e2f7f2;
+  border-radius: 5px;
+}
+.note { padding: .8em 1.2em; background: #fff2d5; margin-bottom: 1em; border-radius: 8px; }
+footer { margin-top: auto; border-top: 2px solid var(--ink); }
+@media screen and (max-width: 680px) {
+  article { grid-template-columns: 1fr; gap: 1em; }
+  figure { max-width: 220px; }
+  .brand { font-size: 20px; }
+  .title, h1 { font-size: 1.5em; }
+}
+@page { size: A4; margin: 12mm 14mm; }
+@media print {
+  :root { background: white; print-color-adjust: exact; }
+  body { font-size: 9.6pt; line-height: 1.62; }
+  nav { display: none; }
+  main { width: 100%; }
+  section { display: flex; flex-direction: column; min-height: 270mm; margin: 0; padding: 0; }
+  section + section { break-before: page; }
+  header { padding-top: 0; }
+  footer { padding-bottom: 0; }
+  figure img { border: 1px solid var(--line); }
+}

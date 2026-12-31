@@ -1,0 +1,64 @@
+@font-face {
+  font-family: Outfit;
+  src: url("../fonts/outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("../fonts/noto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #191932;
+  --navy: #16162d;
+  --coral: #ff8066;
+  --rust: #b83520;
+  --mint: #75e1cf;
+  --paper: #faf9f6;
+  --sub: #51536b;
+  --line: #dddee6;
+  font-family: Outfit, "Noto Sans JP", sans-serif;
+  font-synthesis: none;
+  line-height: 1.8;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ol, figure { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #368bec; outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.4; font-weight: 800; }
+code { font-family: ui-monospace, monospace; font-size: .9em; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 750;
+  font-size: 23px;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  text-decoration: none;
+}
+.brand b { color: var(--coral); }
+.eyebrow {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .15em;
+  color: var(--rust);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background-color: currentColor;
+}

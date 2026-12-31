@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" fill="none" stroke="#24223d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <title>腕から伸びる長い袖に下向きの重力を適用する</title>
+  <rect width="320" height="188" stroke="none" fill="#c2eee6"/>
+  <path d="M47 52h81l16 8-12 10H47z" fill="#fff7ee"/>
+  <path fill="#fff8ed" d="M116 48h70q12-13 17-9t-6 12h28q12 6-1 12h-9l-6 16-26-4h-67z"/>
+  <path d="M62 39h113v42l-10 66q-35 15-67-2l-5-57H62z" fill="#66d8be"/>
+  <path d="M74 39v49m90-49v40l-10 72m-50-3q-1-21 9-46m40 19-4 29M95 89q8-15 18-19"/>
+  <path d="M152 64q0 35-17 72" stroke="#2e6260" stroke-width="2.5" stroke-dasharray="5 6"/>
+  <g stroke-width="2.5" fill="white"><circle cx="152" cy="63" r="5"/><circle cx="150" cy="87" r="5"/><circle cx="145" cy="111" r="5"/><circle cx="135" cy="136" r="5"/></g>
+  <path d="M211 95v37m-12-12 12 12 12-12m22-43v37m-12-12 12 12 12-12" stroke-width="5"/>
+  <path d="M45 102v19m-9-9h18m217-78v15m-7-7h14" stroke-width="2.5"/>
+</svg>

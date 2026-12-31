@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" fill="none" stroke="#24223d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <title>アバター 2 体の肩幅や身長を比較する</title>
+  <rect width="320" height="188" fill="#d9d5ff" stroke="none"/>
+  <path d="M42 154h234M41 30h232M41 52h232" stroke="#aaa1e4" stroke-width="2" stroke-dasharray="5 7"/>
+  <g id="form" transform="translate(92 22)">
+    <path d="M0 90v40m-19 0h38" stroke-width="5"/>
+    <path d="M-12 9h24v15l25 11-12 25q-6 12 7 38-32 12-64 0 13-26 7-38l-12-25 25-11z" fill="#fffaff"/>
+    <path d="M-36 36q36 15 72 0l-11 24q-6 12 7 38-32 12-64 0 13-26 7-38z" fill="#a699fa"/>
+    <path d="M-24 72h48M0 44v56" stroke-width="2" stroke-dasharray="4 6"/>
+    <path d="M-10 24h20"/>
+  </g>
+  <use href="#form" transform="translate(149 28) scale(.86 .82)"/>
+  <path d="M160 29v122m-8-112 8-10 8 10m-16 102 8 10 8-10" stroke-width="3"/>
+  <path fill="white" d="m264 26 4 10 10 4-10 4-4 10-4-10-10-4 10-4z" stroke-width="2.4"/>
+</svg>
