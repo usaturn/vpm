@@ -1,18 +1,25 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
-import { basename, dirname, resolve, sep } from "node:path";
+import { basename, resolve, sep } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve("docs");
 const read = file => readFileSync(file, "utf8");
+const releases = "https://github.com/usaturn/usaturn-avatar-tools/releases/download";
 
 function checkReferences(file) {
-  const pattern = file.endsWith(".css")
-    ? /url\(["']?([^"')]+)["']?\)/g
-    : /(?:src|href)="([^"]+)"/g;
-  for (const [, ref] of read(file).matchAll(pattern)) {
-    if (/^(https:|#)/.test(ref)) continue;
-    const target = resolve(dirname(file), ref.split("#")[0]);
+  const base = pathToFileURL(file);
+  const css = file.endsWith(".css");
+  const source = css ? read(file).replace(/\/\*[\s\S]*?\*\//g, "") : read(file).replace(/<!--[\s\S]*?-->/g, "");
+  const pattern = css
+    ? /\burl\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)"']+))\s*\)/gi
+    : /\s(?:src|href)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+  for (const [, double, single, unquoted] of source.matchAll(pattern)) {
+    const ref = double ?? single ?? unquoted;
+    const url = new URL(ref, base);
+    if (url.protocol === "https:") continue;
+    const target = fileURLToPath(url);
     assert(target.startsWith(root + sep) && statSync(target).isFile(), ref);
   }
 }
@@ -32,6 +39,9 @@ function listing(file) {
       assert.equal(entry.name, id);
       assert.equal(entry.version, version);
       assert.equal(new URL(entry.url).protocol, "https:");
+      if (id === "com.usaturn.avatar-tools") {
+        assert.equal(entry.url, `${releases}/v${version}/${id}-${version}.zip`);
+      }
       assert.match(entry.zipSHA256, /^[0-9a-f]{64}$/i);
     }
   }
