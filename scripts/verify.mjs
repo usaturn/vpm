@@ -25,21 +25,31 @@ function publicPaths(files) {
   return paths;
 }
 
+function inSite(pathname) {
+  // 別サイトのパスには、配布ファイル名の制約を適用しない。
+  const root = pathname.split(/\/|%2f|%5c/i, 2)[1];
+  try {
+    return `/${decodeURIComponent(root)}/` === site.pathname;
+  } catch {
+    return false;
+  }
+}
+
 function resolveReference(ref, base, file) {
   const label = `${file}: ${ref}`;
   const url = new URL(ref, base.url);
   assert.notEqual(url.protocol, "file:", label);
   if (url.origin !== site.origin) return { url };
 
-  // デコードしてもパスの階層が変わらないようにする。
-  assert.doesNotMatch(url.pathname, /%2f|%5c/i, label);
-  const path = decodeURIComponent(url.pathname).replace(/\/{2,}/g, "/");
-  if (path === site.pathname.slice(0, -1) || path.startsWith(site.pathname)) {
-    return { url, path };
+  if (!inSite(url.pathname)) {
+    // 公開範囲から別サイトに移るときは、ホスト名の明示が必要。
+    if (base.path !== undefined) assert.match(ref.trim(), /^(?:https:)?\/\//i, label);
+    return { url };
   }
-  // 公開範囲から別サイトに移るときは、ホスト名の明示が必要。
-  if (base.path !== undefined) assert.match(ref.trim(), /^(?:https:)?\/\//i, label);
-  return { url };
+
+  // 空の区間を詰めると、CSS から見た相対 URL の解決先が変わる。
+  assert.doesNotMatch(url.pathname, /%2f|%5c/i, label);
+  return { url, path: decodeURIComponent(url.pathname) };
 }
 
 function checkReferences() {

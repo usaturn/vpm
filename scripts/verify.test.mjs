@@ -137,11 +137,14 @@ test("新しく読み込むスタイルシートからの相対参照を検査�
   assert.notEqual(verify(), 0);
   write("docs/images/extra.svg", "<svg/>");
   assert.equal(verify(), 0);
+  // 途中の空の区間で .. の解決先が変わり、画像が styles/images/ に向く。
+  write("docs/capture.html", '<link rel="stylesheet" href="styles//extra.css">');
+  assert.notEqual(verify(), 0);
 });
 
 test("ホストを指定したリンクでも配布サイト内の欠落だけを検出する", t => {
   const { write, verify } = site(t);
-  write("docs/index.html", '<a href="https://usaturn.github.io/other/">別のサイト</a>');
+  write("docs/index.html", '<a href="https://usaturn.github.io/other/a%2Fb">別のサイト</a>');
   assert.equal(verify(), 0);
   write("docs/index.html", '<a href="https://usaturn.github.io/vpm/missing.html">配布資料</a>');
   assert.notEqual(verify(), 0);
