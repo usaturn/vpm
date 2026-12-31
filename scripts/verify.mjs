@@ -1,26 +1,34 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, realpathSync, statSync } from "node:fs";
 import { basename, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
-const root = resolve("docs");
 const read = file => readFileSync(file, "utf8");
 const releases = "https://github.com/usaturn/usaturn-avatar-tools/releases/download";
 
-function checkReferences(file) {
-  const base = pathToFileURL(file);
-  const css = file.endsWith(".css");
-  const source = css ? read(file).replace(/\/\*[\s\S]*?\*\//g, "") : read(file).replace(/<!--[\s\S]*?-->/g, "");
-  const pattern = css
-    ? /\burl\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)"']+))\s*\)/gi
-    : /\s(?:src|href)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
-  for (const [, double, single, unquoted] of source.matchAll(pattern)) {
-    const ref = double ?? single ?? unquoted;
-    const url = new URL(ref, base);
-    if (url.protocol === "https:") continue;
-    const target = fileURLToPath(url);
-    assert(target.startsWith(root + sep) && statSync(target).isFile(), ref);
+function checkReferences() {
+  const files = ["index.html", "capture.html", "styles/base.css", "styles/site.css", "styles/capture.css"];
+  const script = fileURLToPath(new URL("./references.py", import.meta.url));
+  const output = execFileSync("uv", ["run", "--script", script, ...files], { encoding: "utf8" });
+
+  // Pages は docs の中身を /vpm/ で公開する。手元の親ディレクトリを基準にしない。
+  const site = new URL("https://usaturn.github.io/vpm/");
+  const root = realpathSync("docs");
+  for (const [file, refs] of Object.entries(JSON.parse(output))) {
+    const base = new URL(file, site);
+    for (const ref of refs) {
+      const url = new URL(ref, base);
+      assert.notEqual(url.protocol, "file:", ref);
+      if (url.origin !== site.origin) continue;
+      assert(url.pathname.startsWith(site.pathname), ref);
+      const path = decodeURIComponent(url.pathname.slice(site.pathname.length));
+      const local = resolve(root, path);
+      assert(local.startsWith(root + sep), ref);
+      const target = realpathSync(local);
+      assert(target.startsWith(root + sep) && statSync(target).isFile(), ref);
+    }
   }
 }
 
@@ -72,7 +80,5 @@ const args = process.argv.slice(2);
 assert(args.length === 0 || args.length === 2, "node scripts/verify.mjs [index.json package.zip]");
 const current = listing("docs/index.json");
 if (args.length) checkCandidate(current, listing(args[0]), args[1]);
-for (const path of ["index.html", "capture.html", "styles/base.css", "styles/site.css", "styles/capture.css"]) {
-  checkReferences(resolve(root, path));
-}
+checkReferences();
 console.log("VPM listing and site references OK");

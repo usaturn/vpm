@@ -75,3 +75,29 @@ test("HTML と CSS の参照は引用符や空白によらず URL のパスで�
   write(css, 'p { background: url( "../images/missing.svg" ) }');
   assert.notEqual(verify(), 0);
 });
+
+test("HTML と CSS の構文に従って参照先を取り出す", t => {
+  const { write, verify } = site(t);
+  write("docs/images/A&B.svg", "<svg/>");
+  write("docs/capture.html", '<img src="images/A&amp;B.svg">');
+  assert.equal(verify(), 0);
+  write("docs/capture.html", '<p title="例 src=missing.svg"></p>');
+  write("docs/styles/site.css", 'p::after { content: "url(missing.svg)" }');
+  assert.equal(verify(), 0);
+  write("docs/styles/site.css", String.raw`p { background: url(../images/A\ B.svg) }`);
+  assert.notEqual(verify(), 0);
+  write("docs/images/A B.svg", "<svg/>");
+  assert.equal(verify(), 0);
+});
+
+test("ローカル参照を公開ディレクトリ内で解決する", t => {
+  const { write, verify } = site(t);
+  write("docs/index.html", '<a href="mailto:a@example.org">連絡先</a>');
+  write("docs/styles/site.css", 'p { background: url("data:image/png;base64,YQ==") }');
+  assert.equal(verify(), 0);
+  write("docs/index.html", '<img src="../docs/images/import.svg">');
+  assert.notEqual(verify(), 0);
+  write("docs/index.html", "");
+  write("docs/styles/site.css", "p { background: url(../../docs/images/import.svg) }");
+  assert.notEqual(verify(), 0);
+});

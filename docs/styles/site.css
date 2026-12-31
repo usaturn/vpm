@@ -6,10 +6,11 @@ header .wrap, nav, footer .wrap, .heading, .actions, .github {
   align-items: center;
   justify-content: space-between;
 }
-header .wrap { min-height: 78px; gap: 20px; }
+header .wrap { min-height: 78px; gap: clamp(20px, 3vw, 44px); }
+nav { margin-left: auto; }
 nav, footer .wrap { gap: clamp(20px, 3vw, 44px); font-weight: 600; font-size: 14px; }
 header a, footer a, .hero a { text-decoration: none; }
-nav a:hover, footer a:hover, .more:hover { color: var(--mint); }
+nav a:hover, .github:hover, footer a:hover, .more:hover { color: var(--mint); }
 .github { border: 1px solid #ffffff50; border-radius: 30px; padding: 8px 18px; gap: 9px; font-size: 16px; }
 .hero {
   position: relative;
@@ -131,7 +132,7 @@ footer .brand { margin-right: auto; }
 }
 
 @media (max-width: 800px) {
-  nav { gap: 18px; }
+  header .wrap, nav { gap: 18px; }
   .github { padding-inline: 10px; }
   .split { grid-template-columns: 1fr; gap: 26px; }
   .art { width: 55%; right: -9%; }
@@ -144,10 +145,10 @@ footer .brand { margin-right: auto; }
   .wrap { width: 88%; }
   .brand { font-size: 20px; }
   .brand img { width: 34px; }
-  header .wrap { display: block; position: relative; padding: 18px 0 10px; }
-  nav { margin-top: 12px; font-size: 13px; }
+  header .wrap { flex-wrap: wrap; gap: 10px; padding: 15px 0 10px; }
+  nav { order: 1; flex-basis: 100%; flex-wrap: wrap; font-size: 13px; }
   nav a { padding-block: 6px; }
-  .github { position: absolute; right: 0; top: 15px; font-size: 14px; gap: 6px; }
+  .github { font-size: 14px; gap: 6px; padding-inline: 6px; }
   .lead { padding: 38px 0 0; }
   h1 { font-size: clamp(44px, 13.35vw, 80px); margin: 14px 0 18px; }
   .eyebrow { font-size: 11px; }
@@ -166,6 +167,7 @@ footer .brand { margin-right: auto; }
 }
 
 @media (max-width: 520px) {
+  .github span { display: none; }
   .cards { grid-template-columns: 1fr; }
   .cards img { border-radius: 14px; }
   small { margin-top: 12px; }

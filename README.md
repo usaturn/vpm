@@ -10,7 +10,9 @@ https://usaturn.github.io/vpm/index.json
 
 ## ローカルで確認する
 
-Node.js と Git のある環境で、リポジトリのルートから `./scripts/verify.sh` を実行します。コミットの空白、JavaScript の構文、一覧内のパッケージ情報を確認し、検証スクリプトのテストを実行します。配布ページと撮影手順の HTML では `src` と `href`、スタイルシートでは `url()` に直接書いたローカルファイルの参照先を確認します。
+Node.js と Git、uv を用意し、リポジトリのルートから `./scripts/verify.sh` を実行します。参照の検査では uv が Python 3.14 以上と tinyhtml5、tinycss2 を使います。初回は依存関係を取得するためにネットワーク接続が必要です。
+
+コミットの空白、JavaScript の構文、一覧内のパッケージ情報を確認し、検証スクリプトのテストを実行します。配布ページと撮影手順の HTML では `src` と `href`、スタイルシートでは `url()` に直接書いたローカルファイルの参照先を公開先の `/vpm/` を基準に確認します。外部リンクの接続確認は行いません。
 
 ```sh
 uv run --no-project --python 3.14 python -m http.server 8000 --bind 127.0.0.1 --directory docs
@@ -22,7 +24,7 @@ uv run --no-project --python 3.14 python -m http.server 8000 --bind 127.0.0.1 --
 
 1. [ツール側の配布手順](https://github.com/usaturn/usaturn-avatar-tools/blob/main/docs/vpm.md) に従い、このリポジトリの最新の `main` にある `docs/index.json` を入力にして配布 ZIP と次の一覧を作ります。初回も同じ手順です。
 2. [撮影手順](docs/capture.html) に沿って Windows 版 Unity と Resonite で動作を確認します。GitHub Releases で ZIP を公開し、一覧の URL から同じファイル名でダウンロードします。
-3. **一覧を差し替える前に**、このリポジトリのルートで次を実行します。公開済みの各バージョンがそのまま残り、追加が 1 件で、ファイル名と SHA-256 が一致することを確認します。Usaturn Avatar Tools は、配布 URL のタグ `v<version>` と ZIP 名 `com.usaturn.avatar-tools-<version>.zip` が一覧のバージョンに対応することも確認します。下のパスは実際の保存場所に置き換えてください。
+3. **一覧を差し替える前に**、「ローカルで確認する」と同じ環境で、このリポジトリのルートから次を実行します。公開済みの各バージョンがそのまま残り、追加が 1 件で、ファイル名と SHA-256 が一致することを確認します。Usaturn Avatar Tools は、配布 URL のタグ `v<version>` と ZIP 名 `com.usaturn.avatar-tools-<version>.zip` が一覧のバージョンに対応することも確認します。下のパスは実際の保存場所に置き換えてください。
 
    ```sh
    node scripts/verify.mjs /path/to/dist/index.json /path/to/downloads/com.usaturn.avatar-tools-1.6.0.zip
